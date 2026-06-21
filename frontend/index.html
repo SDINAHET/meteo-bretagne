@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Météo Bretagne IA v4</title>
+  <title>Météo Bretagne v4.5</title>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet"
@@ -300,8 +300,9 @@
     <section class="hero">
       <div class="topbar">
         <div>
-          <h1>🌦️ Météo Bretagne v4</h1>
-          <p>Carte actuelle, prévisions J+1/J+2/J+3, historique 24h et radar pluie France/Bretagne.</p>
+          <h1>🌦️ Météo Bretagne v4.5</h1>
+          <!-- <p>Carte actuelle, prévisions J+1/J+2/J+3, historique 24h et radar pluie France/Bretagne.</p> -->
+          <p>Carte actuelle, prévisions météo J+0 à J+7, historique 24h et radar pluie France/Bretagne.</p>
         </div>
         <div class="badge" id="status-badge">● Connexion API locale</div>
       </div>
@@ -325,7 +326,7 @@
 
       <nav class="tabs">
         <button class="tab-btn active" onclick="afficherOnglet('actuel', this)">Actuel</button>
-        <button class="tab-btn" onclick="afficherOnglet('previsions', this)">Prévisions carte J+1/J+2/J+3</button>
+        <button class="tab-btn" onclick="afficherOnglet('previsions', this)">Prévisions carte J+0/J+1/J+2/J+3</button>
         <button class="tab-btn" onclick="afficherOnglet('historique', this)">Historique 24h</button>
         <button class="tab-btn" onclick="afficherOnglet('radar', this)">Radar pluie France</button>
       </nav>
@@ -356,7 +357,7 @@
 
       <section id="onglet-previsions" class="tab-content">
         <h2>Prévisions par carte</h2>
-        <p class="small">Onglets J+1/J+2/J+3 + matin, midi, après-midi, soir, nuit.</p>
+        <p class="small">Onglets J+0/J+1/J+2/J+3 + matin, midi, après-midi, soir, nuit.</p>
 
         <div class="subtabs" id="day-tabs"></div>
         <div class="subtabs" id="moment-tabs"></div>
@@ -436,7 +437,17 @@
   <script>
     const API_BASE_URL = "http://127.0.0.1:8001";
     <!-- const API_BASE_URL = ""; -->
-    const DAYS = ["J+1", "J+2", "J+3"];
+    //const DAYS = ["J+1", "J+2", "J+3"];
+    const DAYS = [
+        "J+0",
+        "J+1",
+        "J+2",
+        "J+3",
+        "J+4",
+        "J+5",
+        "J+6",
+        "J+7"
+    ];
     const MOMENTS = ["matin", "midi", "apres-midi", "soir", "nuit"];
     const MOMENT_LABELS = { "matin": "Matin", "midi": "Midi", "apres-midi": "Après-midi", "soir": "Soir", "nuit": "Nuit" };
     const MOMENT_ALIASES = { "après-midi": "apres-midi", "apres_midi": "apres-midi", "apres-midi": "apres-midi" };

@@ -169,8 +169,34 @@
       });
     }
 
+    //chargerCarte();
+    // // setInterval(chargerCarte, 600000);
+    // setInterval(chargerCarte, 900000);
+
     chargerCarte();
-    setInterval(chargerCarte, 600000);
+
+    function programmerRefreshQuartHeure() {
+      const now = new Date();
+
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      const milliseconds = now.getMilliseconds();
+
+      const minutesAvantProchainQuart = 15 - (minutes % 15);
+
+      const delai =
+        (minutesAvantProchainQuart * 60 * 1000)
+        - (seconds * 1000)
+        - milliseconds;
+
+      setTimeout(() => {
+        chargerCarte();
+
+        setInterval(chargerCarte, 15 * 60 * 1000);
+      }, delai);
+    }
+
+    programmerRefreshQuartHeure();
   </script>
 </body>
 </html>

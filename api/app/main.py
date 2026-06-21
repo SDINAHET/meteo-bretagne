@@ -453,7 +453,8 @@ def previsions_bretagne():
             f"?latitude={ville['lat']}"
             f"&longitude={ville['lon']}"
             "&hourly=temperature_2m,precipitation,wind_gusts_10m,weather_code"
-            "&forecast_days=4"
+            # "&forecast_days=4"
+            "&forecast_days=8"
             "&timezone=Europe%2FParis"
         )
 
@@ -465,7 +466,8 @@ def previsions_bretagne():
 
         previsions = []
 
-        for jour in range(1, 4):
+        # for jour in range(1, 4):
+        for jour in range(0, 8):
             date_jour = hourly["time"][jour * 24].split("T")[0]
 
             for moment, heure in moments.items():
